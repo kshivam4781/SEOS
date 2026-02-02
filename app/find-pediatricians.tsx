@@ -99,7 +99,12 @@ export default function FindPediatriciansScreen() {
       setIsSearching(true);
       setError(null);
 
-      const API_KEY = 'AIzaSyAScwLoF3_1ReJ8tC-n53DKLUr4V6EG2zE';
+      const API_KEY = process.env.EXPO_PUBLIC_GOOGLE_MAPS_API_KEY?.trim();
+      if (!API_KEY) {
+        throw new Error(
+          'Missing Google Maps API key. Set EXPO_PUBLIC_GOOGLE_MAPS_API_KEY in the root .env file and restart Expo.'
+        );
+      }
       const radius = 5000; // 5km in meters
       
       // Use Google Places API Nearby Search

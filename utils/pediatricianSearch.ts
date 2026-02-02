@@ -24,7 +24,7 @@ export interface Pediatrician {
   estimatedTimeWalking?: number; // in minutes (walking)
 }
 
-const GOOGLE_MAPS_API_KEY = 'AIzaSyAScwLoF3_1ReJ8tC-n53DKLUr4V6EG2zE';
+const GOOGLE_MAPS_API_KEY = process.env.EXPO_PUBLIC_GOOGLE_MAPS_API_KEY;
 
 /**
  * Calculate distance between two coordinates using Haversine formula
@@ -56,6 +56,12 @@ export async function searchNearbyPediatricians(
   maxResults: number = 10
 ): Promise<Pediatrician[]> {
   try {
+    if (!GOOGLE_MAPS_API_KEY) {
+      throw new Error(
+        'Missing Google Maps API key. Set EXPO_PUBLIC_GOOGLE_MAPS_API_KEY in the root .env file and restart Expo.'
+      );
+    }
+
     // Use Google Places API Nearby Search
     const nearbySearchUrl = `https://maps.googleapis.com/maps/api/place/nearbysearch/json?` +
       `location=${lat},${lon}` +
